@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sports & Active Recreation | Evatt Park</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root{
+      --bg:#fffff9;
+      --ink:#4e4e35;
+      --muted-green:#e5ebe2;
+      --body-font: "Helvetica Neue", Arial, system-ui, -apple-system, sans-serif;
+    }
+
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:var(--body-font);
+      line-height:1.65;
+      padding-top:90px; /* if your header is sticky */
+    }
+
+    .page-content{
+      max-width:1060px;
+      margin:0 auto;
+      padding:2rem 1rem 4rem;
+    }
+
+    /* Headings (serif) */
+    h1,h2,h3{
+      font-family:"Cormorant Garamond", serif;
+      color:var(--ink);
+      margin:0 0 .6rem;
+    }
+    h1{
+      text-align:center;
+      font-weight:700;
+      margin-bottom:1rem;
+    }
+    .intro{
+      text-align:center;
+      max-width:760px;
+      margin:0 auto 2rem;
+    }
+
+    /* Section title underline */
+    .section-title{
+      font-size:1.6rem;
+      font-weight:600;
+      margin:3rem 0 1.25rem;
+      position:relative;
+    }
+    .section-title::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-.55rem;
+      width:56px;
+      height:2px;
+      background:var(--ink);
+    }
+
+    /* Split cards (photo 40% | text 60%) */
+    .card{ margin:1.25rem 0 2.25rem; }
+    .card-title{
+      font-size:1.25rem;
+      font-weight:600;
+      margin:0 0 .6rem; /* title above box */
+    }
+    .card-inner{
+      position:relative;
+      display:flex;
+      border-radius:20px;
+      overflow:hidden;
+      background:#e5ebe2;
+      box-shadow:0 10px 24px rgba(0,0,0,.08);
+      min-height:260px;
+    }
+    /* vertical divider at 40% */
+    .card-inner::before{
+      content:"";
+      position:absolute;
+      left:40%;
+      top:0; bottom:0;
+      width:1px;
+      background:linear-gradient(to bottom, rgba(78,78,53,0), rgba(78,78,53,.25), rgba(78,78,53,0));
+      pointer-events:none;
+    }
+    .card-photo{
+      flex:0 0 40%;
+      background:#f3f3f3;
+    }
+    .card-photo img{
+      width:100%; height:100%; object-fit:cover; display:block;
+    }
+    .card-text{
+      flex:1 1 60%;
+      background:var(--grey);
+      padding:1.7rem 1.6rem;
+      display:flex; align-items:center;
+    }
+    .card-text p{ margin:0; }
+
+    /* Disclaimer */
+    .disclaimer{
+      margin-top:1.5rem;
+      padding:1rem 1.25rem;
+      border-radius:12px;
+      background:#fff;
+      box-shadow:0 6px 16px rgba(0,0,0,.06);
+      font-size:.98rem;
+    }
+    .disclaimer strong{ font-weight:600; }
+
+    /* Responsive stack */
+    @media (max-width:760px){
+      .card-inner{ flex-direction:column; }
+      .card-inner::before{ display:none; }
+      .card-photo{ height:220px; flex-basis:auto; }
+      .card-text{ padding:1.1rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="main-header">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <label for="menu-toggle" class="hamburger-btn" aria-label="Open menu">
+      <span class="line line1"></span>
+      <span class="line line2"></span>
+      <span class="line line3"></span>
+    </label>
+
+    <div class="logo"><a href="index.html">Evatt</a></div>
+    <div class="spacer"></div>
+
+    <div class="search-container">
+      <input type="checkbox" id="search-toggle" class="search-toggle" />
+      <label for="search-toggle" class="search-label" aria-label="Open search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             width="24" height="24" fill="none" stroke="#4e4e35"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </label>
+      <input type="text" class="search-input" placeholder="Search..." />
+    </div>
+
+    <nav class="off-screen-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="planyourtravel.html">Plan Your Visit</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page -->
+  <main class="page-content">
+    <h1>Sports &amp; Active Recreation</h1>
+    <p class="intro">Explore our fields, courts, and practice facilities for casual play and community sport.</p>
+
+    <!-- Cards -->
+    <section aria-labelledby="sports-cards">
+
+      <!-- Fields -->
+      <div class="card">
+        <h3 class="card-title">Fields</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/fifi.jpg" alt="Open sports fields at Evatt Park">
+          </div>
+          <div class="card-text">
+            <p>Our grounds include three large fields, perfect for sports like rugby and soccer.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Courts -->
+      <div class="card">
+        <h3 class="card-title">Courts</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/coucou.jpg" alt="Multi-use courts">
+          </div>
+          <div class="card-text">
+            <p>We also offer two netball courts and a half basketball court for various court games.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cricket Practice Net -->
+      <div class="card">
+        <h3 class="card-title">Cricket Practice Net</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/cricri.jpg" alt="Cricket practice net">
+          </div>
+          <div class="card-text">
+            <p>For cricketers, there is a designated cricket wicket and two practice nets available.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <p class="disclaimer"><strong>Disclaimer:</strong> Please note that all organised activities and team sports must be booked through the Georges River Council.</p>
+    </section>
+  </main>
+
+</body>
+</html>

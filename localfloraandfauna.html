@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flora & Fauna | Evatt Park</title>
+
+  <!-- Fonts (fixed the typo: Imperial Script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root{
+      --bg:#fffff9;
+      --ink:#4e4e35;
+      --grey:#e5ebe2;
+      /* approximate header height; tweak if your header is taller/shorter */
+      --header-h: 92px;
+    }
+
+    /* Make room for a fixed/sticky header so headings aren’t hidden */
+    body{
+      background: var(--bg);
+      margin: 0;
+      padding-top: var(--header-h);
+    }
+
+    /* If you link/scroll to headings, ensure they stop below the header */
+    h1, h2, h3{ scroll-margin-top: calc(var(--header-h) + 12px); }
+
+    .page-content{
+      max-width: 1060px;
+      margin: 0 auto;
+      /* keep some internal breathing room */
+      padding: 2rem 1rem 4rem;
+    }
+
+    h1,h2,h3{ font-family:"Cormorant Garamond", serif; color:var(--ink); }
+    h1{ font-weight:700; margin:1rem 0 .5rem; }
+    p{ color:var(--ink); line-height:1.6; margin:0 0 1.25rem; }
+
+    /* ===== Split card (photo 40% | text 60%) ===== */
+    .card{ margin: 1.25rem 0 2.25rem; }
+
+    .card-title{
+      font-size:1.25rem;
+      font-weight:600;
+      margin: 0 0 .6rem;      /* heading ABOVE the box */
+    }
+
+    .card-inner{
+      position: relative;
+      display: flex;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #e5ebe2;       /* neutral box */
+      box-shadow: 0 10px 24px rgba(0,0,0,.08);
+      min-height: 260px;
+    }
+
+    /* Vertical divider at 40% split */
+    .card-inner::before{
+      content:"";
+      position:absolute;
+      left: 40%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom,
+        rgba(78,78,53,0), rgba(78,78,53,.25), rgba(78,78,53,0)
+      );
+      pointer-events:none;
+    }
+
+    .card-photo{
+      flex: 0 0 40%;
+      background: #f3f3f3;
+    }
+    .card-photo img{
+      width:100%; height:100%; object-fit:cover; display:block;
+    }
+
+    .card-text{
+      flex: 1 1 60%;
+      background: #e5ebe2;
+      padding: 1.7rem 1.6rem;
+      display:flex; align-items:center;
+    }
+    .card-text p{ margin: 0; }
+
+    /* Responsive stack */
+    @media (max-width: 760px){
+      /* header is usually taller on mobile; give a bit more space */
+      :root { --header-h: 104px; }
+
+      .card-inner{ flex-direction: column; }
+      .card-inner::before{ display:none; } /* hide divider when stacked */
+      .card-photo{ flex-basis:auto; height: 220px; }
+      .card-text{ padding: 1.1rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="main-header">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <label for="menu-toggle" class="hamburger-btn" aria-label="Open menu">
+      <span class="line line1"></span>
+      <span class="line line2"></span>
+      <span class="line line3"></span>
+    </label>
+
+    <div class="logo"><a href="index.html">Evatt</a></div>
+    <div class="spacer"></div>
+
+    <div class="search-container">
+      <input type="checkbox" id="search-toggle" class="search-toggle" />
+      <label for="search-toggle" class="search-label" aria-label="Open search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             width="24" height="24" fill="none" stroke="#4e4e35"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </label>
+      <input type="text" class="search-input" placeholder="Search..." />
+    </div>
+
+    <nav class="off-screen-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="planyourtravel.html">Plan Your Visit</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <h1>🌳 Local Flora</h1>
+    <p>Evatt Park is home to various native trees, shrubs, and wildflowers that form the foundation of our ecosystem.</p>
+
+    <!-- ===== Flora cards (5) ===== -->
+    <section aria-labelledby="flora">
+      <div class="card">
+        <h3 class="card-title">Littoral Rainforest</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/ra.jpeg" alt="Littoral Rainforest" loading="lazy">
+          </div>
+          <div class="card-text">
+            <p>A rare, lush rainforest tucked away by the creek—a dense, wet haven!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Swamp Oak Forest</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/oak.jpeg" alt="Swamp Oak Forest" loading="lazy">
+          </div>
+          <div class="card-text">
+            <p>Forest of native Swamp Oaks that thrive near the salty tidal areas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Lilly Pilly</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/li.jpeg" alt="Lilly Pilly" loading="lazy">
+          </div>
+          <div class="card-text">
+            <p>A beautiful native tree known for its fluffy flowers and edible pink berries!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Grey Mangrove</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/man.jpeg" alt="Grey Mangrove" loading="lazy">
+          </div>
+          <div class="card-text">
+            <p>A vital, salt-loving tree found along the water’s edge, helping protect the shore.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Flannel Flowers</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/fla.jpeg" alt="Flannel Flowers" loading="lazy">
+          </div>
+          <div class="card-text">
+            <p>Soft, velvety white wildflowers that show off the health of our park.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h1>🦉 Local Fauna</h1>
+    <p>The park is a vibrant sanctuary for birds, animals, and insects. Here are a few residents you might spot.</p>
+
+    <!-- ===== Fauna cards (5) ===== -->
+    <section aria-labelledby="fauna">
+      <div class="card">
+        <h3 class="card-title">Powerful Owl</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/owl.webp" alt="Powerful Owl" loading="lazy">
+          </div>
+          <div class="card-text">
+            <p>Australia’s biggest owl! We’re lucky this shy, vulnerable hunter nests right here.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Buff Banded Rail</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/rail.webp" alt="Buff Banded Rail" loading="lazy">
+          </div>
+          <div class="card-text">
+            <p>A shy, ground-dwelling bird we’re working hard to protect with habitat restoration.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Crimson Rosella</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/rose.jpeg" alt="Crimson Rosella" loading="lazy">
+          </div>
+          <div class="card-text">
+            <p>The park’s very own vibrant red and blue parrot, often seen snacking in the trees.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Eastern Great Egret</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/gr.jpeg" alt="Eastern Great Egret" loading="lazy">
+          </div>
+          <div class="card-text">
+            <p>A tall, elegant white wading bird often spotted fishing near the water.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Water Dragons</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/dra.jpeg" alt="Water Dragons" loading="lazy">
+          </div>
+          <div class="card-text">
+            <p>Friendly, sun-loving lizards frequently seen lounging around the pond area.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

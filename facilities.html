@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Facilities & Amenities | Evatt Park</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root{
+      --bg:#fffff9;
+      --ink:#4e4e35;
+      --muted-green:#e5ebe2 ;
+      --body-font: "Helvetica Neue", Arial, system-ui, -apple-system, sans-serif;
+    }
+
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:var(--body-font);
+      line-height:1.65;
+      padding-top:90px; /* keep content clear of sticky header if used */
+    }
+
+    /* Page container */
+    .page-content{
+      max-width:1060px;
+      margin:0 auto;
+      padding:2rem 1rem 4rem;
+    }
+
+    /* Headings: serif; body stays sans-serif */
+    h1,h2,h3{
+      font-family:"Cormorant Garamond", serif;
+      color:var(--ink);
+      margin:0 0 .6rem;
+    }
+    h1{
+      text-align:center;
+      font-weight:700;
+      margin-bottom:1rem;
+    }
+    .intro{
+      text-align:center;
+      max-width:760px;
+      margin:0 auto 2rem;
+    }
+
+    /* Section headings */
+    .section-title{
+      font-size:1.6rem;
+      font-weight:600;
+      margin:3rem 0 1.25rem;
+      position:relative;
+    }
+
+
+    /* Split card */
+    .card{
+      margin:1.25rem 0 2.25rem;
+    }
+    .card-title{
+      font-size:1.25rem;
+      font-weight:600;
+      margin:0 0 .6rem; /* title sits above the box */
+    }
+    .card-inner{
+      position:relative;
+      display:flex;
+      border-radius:20px;
+      overflow:hidden;
+      background:#e5ebe2;            /* neutral white */
+      box-shadow:0 10px 24px rgba(0,0,0,.08);
+      min-height:260px;
+    }
+    /* vertical divider at the 40% split */
+    .card-inner::before{
+      content:"";
+      position:absolute;
+      left:40%;
+      top:0;
+      bottom:0;
+      width:1px;
+      background:linear-gradient(to bottom, rgba(78,78,53,0), rgba(78,78,53,.25), rgba(78,78,53,0));
+      pointer-events:none;
+    }
+    .card-photo{
+      flex:0 0 40%;
+      background:#f3f3f3;
+    }
+    .card-photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .card-text{
+      flex:1 1 60%;
+      background:var(--grey);
+      padding:1.7rem 1.6rem;
+      display:flex;
+      align-items:center;
+    }
+    .card-text p{ margin:0; }
+
+    /* Responsive: stack */
+    @media (max-width:760px){
+      .card-inner{ flex-direction:column; }
+      .card-inner::before{ display:none; }
+      .card-photo{ height:220px; flex-basis:auto; }
+      .card-text{ padding:1.1rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="main-header">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <label for="menu-toggle" class="hamburger-btn" aria-label="Open menu">
+      <span class="line line1"></span>
+      <span class="line line2"></span>
+      <span class="line line3"></span>
+    </label>
+
+    <div class="logo"><a href="index.html">Evatt</a></div>
+    <div class="spacer"></div>
+
+    <div class="search-container">
+      <input type="checkbox" id="search-toggle" class="search-toggle" />
+      <label for="search-toggle" class="search-label" aria-label="Open search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             width="24" height="24" fill="none" stroke="#4e4e35"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </label>
+      <input type="text" class="search-input" placeholder="Search..." />
+    </div>
+
+    <nav class="off-screen-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="planyourtravel.html">Plan Your Visit</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page -->
+  <main class="page-content">
+    <h1>Facilities &amp; Amenities</h1>
+    <p class="intro">Find restrooms, drinking fountains, picnic areas, and more throughout the park.</p>
+
+    <!-- 1) Essential Amenities (2 cards) -->
+    <h2 class="section-title">🏕️ Essential Amenities</h2>
+    <section>
+      <div class="card">
+        <h3 class="card-title">Public Toilets</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/toto.jpg" alt="Public Toilets">
+          </div>
+          <div class="card-text">
+            <p>Public restrooms and change rooms are available on-site.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Parking</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/pa.jpeg" alt="Parking lot">
+          </div>
+          <div class="card-text">
+            <p>You'll find parking available in this area, but please note that it can be limited on busy weekend event days.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) Nature Walks & Tranquility (3 cards) -->
+    <h2 class="section-title">🌿 Nature Walks &amp; Tranquility</h2>
+    <section>
+      <div class="card">
+        <h3 class="card-title">Walking trails</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/walk.jpg" alt="Creek Trail">
+          </div>
+          <div class="card-text">
+            <p>Our park features well-maintained Walking Trails, including the scenic Lugarno Loop via the Georges Riverbank Walk, which offers fantastic views of the Georges River and leads to Salt Pan Creek.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Webb's Dam</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/we.jpeg" alt="Webb's Dam">
+          </div>
+          <div class="card-text">
+            <p>Take a moment at Webb's Dam (Pond), a tranquil small pond that acts as a wonderful focal point for passive recreation. This pond is home to local fauna, including ducks and other aquatic life.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Bushland</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/bubu.jpeg" alt="Bushland">
+          </div>
+          <div class="card-text">
+            <p>The park includes natural bushland areas, providing an excellent escape for walkers and runners.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Family & Picnic Facilities (3 cards) -->
+    <h2 class="section-title">🍉 Family &amp; Picnic Facilities</h2>
+    <section>
+      <div class="card">
+        <h3 class="card-title">Playground</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/play.jpeg" alt="Children's Playground">
+          </div>
+          <div class="card-text">
+            <p>Families will love the children's playground, which is conveniently located near the pond and features standard play equipment.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">BBQ &amp; Picnic Shelters</h3>
+        <div class="card-inner">
+          <div class="card-photo">
+            <img src="assets/img/picpic.jpg" alt="BBQ and Picnic Area">
+          </div>
+          <div class="card-text">
+            <p>The park offers a number of picnic tables and sheltered areas, making it the perfect spot for an outdoor meal. You can cook up a feast using our electric barbecue stands, which are available for public use.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</body>
+</html>

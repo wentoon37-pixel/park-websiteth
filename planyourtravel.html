@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Plan Your Visit | Evatt Park</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Global shared CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Page-scoped CSS -->
+  <style>
+    :root { --bg:#fffff9; --ink:#4e4e35; --accent:#cdb56b; }
+
+    .features-page .page-heading{
+      text-align:center;
+      font-family:"Cormorant Garamond", serif;
+      font-weight:700;
+      font-size:2rem;
+      color:var(--ink);
+      margin:2.5rem 0 1.5rem;
+    }
+
+    /* Info box (no green frame) */
+    .info-box{
+      max-width:900px;
+      margin:0 auto 2.5rem;
+      padding:2rem;
+      text-align:center;
+    }
+    .info-box p{
+      margin:.6rem 0;
+      color:var(--ink);
+      font-size:1rem;
+      line-height:1.5;
+    }
+
+    .embed-map{
+      position:relative;
+      width:100%;
+      padding-bottom:65%;
+      border-radius:14px;
+      overflow:hidden;
+      background:#dcdcdc;
+      box-shadow:0 6px 18px rgba(0,0,0,.08);
+      margin-top:1.5rem;
+    }
+    .embed-map iframe{
+      position:absolute; inset:0; width:100%; height:100%; border:0;
+    }
+
+    /* Cards */
+    .features-page .features-stack{
+      display:grid;
+      gap:20px;
+      padding:0 1rem 3rem;
+      max-width:900px;
+      margin:0 auto;
+    }
+
+    .feature-card{
+      background:#e5ebe2;
+      border:1px solid var(--ink);
+      border-radius:18px;
+      color:var(--ink);
+      text-decoration:none;
+      padding:1.5rem;
+      box-shadow:0 6px 18px rgba(0,0,0,.08);
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .feature-card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 24px rgba(0,0,0,.12);
+    }
+
+    /* Replace background with real <img> */
+    .feature-media{
+      height:220px;
+      border-radius:16px;
+      overflow:hidden;
+      margin-bottom:1rem;
+      background:#dcdcdc;
+    }
+
+    .feature-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .feature-body{ text-align:center; padding:4px 6px 10px; }
+
+    .feature-title{
+      font-family:"Cormorant Garamond", serif;
+      font-weight:600;
+      font-size:1.5rem;
+      margin:4px 0 8px;
+      color:var(--ink);
+    }
+    .feature-desc{
+      color:var(--ink);
+      line-height:1.55;
+      margin:0 0 10px;
+      font-size:1rem;
+    }
+
+    .feature-pill{
+      display:inline-block;
+      background:var(--ink);
+      color:var(--bg);
+      border:2px solid var(--ink);
+      border-radius:8px;
+      font-weight:500;
+      padding:.55rem 1.1rem;
+      transition:box-shadow .25s ease, transform .12s ease, border-color .12s ease;
+      text-decoration:none;
+    }
+    .feature-pill:hover,
+    .feature-pill:focus-visible{
+      border-color:transparent;
+      box-shadow:0 0 0 3px var(--accent), 0 0 14px 4px rgba(205,181,107,0.55);
+      transform:translateY(-1px);
+      outline:none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Shared Header -->
+  <header class="main-header">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <label for="menu-toggle" class="hamburger-btn" aria-label="Open menu">
+      <span class="line line1"></span>
+      <span class="line line2"></span>
+      <span class="line line3"></span>
+    </label>
+
+    <div class="logo"><a href="index.html">Evatt</a></div>
+    <div class="spacer"></div>
+
+    <div class="search-container">
+      <input type="checkbox" id="search-toggle" class="search-toggle" />
+      <label for="search-toggle" class="search-label" aria-label="Open search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             width="24" height="24" fill="none" stroke="#4e4e35"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </label>
+      <input type="text" class="search-input" placeholder="Search..." />
+    </div>
+
+    <nav class="off-screen-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="planyourtravel.html">Plan Your Visit</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page content -->
+  <main class="features-page page-content">
+    <h1 class="page-heading">Plan Your Visit &amp; Facilities</h1>
+
+    <div class="info-box">
+      <p><strong>Address:</strong> 1116 Forest Rd, Lugarno NSW 2210</p>
+      <p><strong>Operating Hours:</strong> Open 24 hours</p>
+      <p><strong>Phone:</strong> (02) 9330 6400</p>
+      <p><strong>Getting Here:</strong></p>
+    <p><li>🚗By Car: Details on driving access and parking.
+      Parking: Limited on-site parking available. Expect it to be busy during weekends/events.
+    </li></p>
+
+
+<p><li>🚌 By Public Transport: Take 942 or 943 Bus to get to Lugarno and get off at Forest Rd before Ponderosa Pl. 3 minute walk to arrive at Evatt Park.</li></p>
+</p>
+      <div class="embed-map">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3312.140000000001!2d151.049!3d-33.981!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b12b9a4cf8e8e79%3A0xf1d9efcf3c82b95!2sEvatt%20Park%2C%20Lugarno%20NSW%202210!5e0!3m2!1sen!2sau!4v1700000000000!5m2!1sen!2sau"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <section class="features-stack">
+      <!-- Accessibility & General Use -->
+      <article class="feature-card" aria-label="Accessibility Information">
+        <div class="feature-media">
+          <img src="assets/img/play.jpeg" alt="Accessibility at Evatt Park">
+        </div>
+        <div class="feature-body">
+          <h2 class="feature-title">Facilities & Amenities</h2>
+          <p class="feature-desc">
+            Find accessible paths, restrooms, and picnic facilities that make the park welcoming for everyone.
+          </p>
+          <a href="facilities.html" class="feature-pill">Learn more</a>
+        </div>
+      </article>
+
+      <!-- Sports & Recreation -->
+      <article class="feature-card" aria-label="Sports and Recreation">
+        <div class="feature-media">
+          <img src="assets/img/activity.jpeg" alt="Recreation at Evatt Park">
+        </div>
+        <div class="feature-body">
+          <h2 class="feature-title">Sports &amp; Recreation</h2>
+          <p class="feature-desc">
+            Explore the park’s open spaces, playgrounds, and sporting areas for families and groups.
+          </p>
+          <a href="accessibility.html" class="feature-pill">Explore</a>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

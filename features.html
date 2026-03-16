@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Features | Evatt Park</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Global shared CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root{
+      --bg:#fffff9;
+      --ink:#4e4e35;
+      --accent:#cdb56b;
+    }
+
+    /* Page heading */
+    .page-heading {
+      text-align:center;
+      font-family:"Cormorant Garamond", serif;
+      font-weight:700;
+      font-size:2rem;
+      color:var(--ink);
+      margin:2.5rem 0 1.5rem;
+    }
+
+    /* Layout */
+    .features-page .features-stack{
+      display:grid;
+      gap:30px;
+      padding:0 1rem 3rem;
+      max-width:850px;
+      margin:0 auto;
+    }
+
+    /* Card base */
+    .features-page .feature-card{
+      display:block;
+      background:#e5ebe2;
+      border:1px solid var(--ink);
+      border-radius:18px;
+      text-decoration:none;
+      color:var(--ink);
+      overflow:hidden;
+      box-shadow:0 6px 18px rgba(0,0,0,.08);
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .features-page .feature-card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 24px rgba(0,0,0,.12);
+    }
+
+    /* Grey area background with image overlay */
+    .features-page .feature-media{
+      height:250px;
+      border-radius:16px;
+      background-color:#dcdcdc;
+      background-size:cover;
+      background-position:center;
+      margin-bottom:14px;
+    }
+
+    /* Text content */
+    .features-page .feature-body{
+      text-align:center;
+      padding:1rem;
+      background:rgba(229,235,226,0.9);
+      border-radius:0 0 16px 16px;
+    }
+
+    .features-page .feature-title{
+      font-family:"Cormorant Garamond", serif;
+      font-weight:600;
+      font-size:1.4rem;
+      margin:4px 0 8px;
+      color:var(--ink);
+    }
+
+    .features-page .feature-desc{
+      color:var(--ink);
+      line-height:1.5;
+      margin:0 0 12px;
+      font-size:1rem;
+    }
+
+    /* Button */
+    .features-page .feature-pill{
+      display:inline-block;
+      background:#4e4e35;
+      color:#fffff9;
+      border:2px solid #4e4e35;
+      border-radius:8px;
+      font-family:inherit;
+      font-weight:500;
+      padding:.55rem 1.1rem;
+      transition:box-shadow .25s ease, transform .12s ease, border-color .12s ease;
+    }
+
+    .features-page .feature-pill:hover,
+    .features-page .feature-pill:focus-visible{
+      border-color:transparent;
+      box-shadow:0 0 0 3px var(--accent),
+                 0 0 14px 4px rgba(205,181,107,0.55);
+      transform:translateY(-1px);
+      outline:none;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width:600px){
+      .features-page .features-stack{ max-width:560px; }
+      .features-page .feature-media{ height:220px; }
+    }
+
+    .feature-media {
+  height: 250px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* keeps image cropped neatly */
+  display: block;
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- Shared Header -->
+  <header class="main-header">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <label for="menu-toggle" class="hamburger-btn" aria-label="Open menu">
+      <span class="line line1"></span>
+      <span class="line line2"></span>
+      <span class="line line3"></span>
+    </label>
+
+    <div class="logo"><a href="index.html">Evatt</a></div>
+    <div class="spacer"></div>
+
+    <div class="search-container">
+      <input type="checkbox" id="search-toggle" class="search-toggle" />
+      <label for="search-toggle" class="search-label" aria-label="Open search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             width="24" height="24" fill="none" stroke="#4e4e35"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </label>
+      <input type="text" class="search-input" placeholder="Search..." />
+    </div>
+
+    <nav class="off-screen-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="planyourtravel.html">Plan Your Visit</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="features-page page-content">
+    <h1 class="page-heading">Park Features</h1>
+
+    <section class="features-stack">
+
+  <!-- Flora & Fauna -->
+  <a class="feature-card" href="localfloraandfauna.html" aria-label="Learn about Flora and Fauna">
+    <div class="feature-media">
+      <img src="assets/img/floraaa.jpeg" alt="Flora and fauna at Evatt Park">
+    </div>
+    <div class="feature-body">
+      <h2 class="feature-title">Flora &amp; Fauna</h2>
+      <p class="feature-desc">
+        Discover native plants, local wildlife, and seasonal changes across the park.
+      </p>
+      <span class="feature-pill">Learn more</span>
+    </div>
+  </a>
+
+  <!-- Rules & Safety -->
+  <a class="feature-card" href="rulesandsafety.html" aria-label="Read Rules and Safety">
+    <div class="feature-media">
+      <img src="assets/img/no.jpeg" alt="Park rules">
+    </div>
+    <div class="feature-body">
+      <h2 class="feature-title">Rules &amp; Safety</h2>
+      <p class="feature-desc">
+        Simple guidelines that protect wildlife and keep everyone safe on the trails.
+      </p>
+      <span class="feature-pill">Read guide</span>
+    </div>
+  </a>
+
+</section>
+  </main>
+</body>
+</html>

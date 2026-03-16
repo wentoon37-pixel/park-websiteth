@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evatt Park</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Global shared CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Page-specific CSS -->
+  <style>
+    :root { --bg:#fffff9; --ink:#4e4e35; --accent:#cdb56b; }
+
+    /* ---------- HERO ---------- */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      padding-top: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to bottom,
+        rgba(255,255,249,0) 0%,
+        rgba(255,255,249,0) 70%,
+        var(--bg) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      background: rgba(31,34,26,.8);
+      padding: 3rem 2.25rem;
+      border-radius: 12px;
+      max-width: 80%;
+      text-align: center;
+      color: #fffff9;
+    }
+    .hero-content h1 { font-size: 2.6rem; margin: 0 0 1rem; }
+    .hero-content h1 {
+  font-size: 2.6rem;
+  margin: 0 0 1rem;
+  color: #fffff9;  /* <-- make heading white-ish */
+}
+
+    .hero-content p  { font-size: 1.2rem; line-height: 1.6; }
+
+    .cta-button {
+      background: #4e4e35;
+      color: #fffff9;
+      border: 2px solid #4e4e35;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: box-shadow .25s ease, transform .12s ease, border-color .12s ease;
+    }
+    .cta-button:hover,
+    .cta-button:focus-visible {
+      border-color: transparent;
+      box-shadow: 0 0 0 3px var(--accent),
+                  0 0 14px 4px rgba(205,181,107,0.55);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* ---------- ABOUT ---------- */
+    .about-section { text-align: center; margin: 3rem auto 1rem; }
+    .about-section h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 2rem;
+      color: var(--ink);
+      padding-bottom: 0.5rem;
+    }
+
+    /* ---------- FEATURE TILES ---------- */
+    .home-sections {
+      padding: 3.5rem 1.5rem 6rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 40px;
+      row-gap: 72px;
+      margin-top: 3rem;
+    }
+
+    .vh {
+      position: absolute !important;
+      width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    .tile-duo {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 11;
+      color: inherit;
+      overflow: visible;
+      text-decoration: none;
+    }
+
+    .tile-duo .tile-photo,
+    .tile-duo .tile-panel {
+      position: absolute;
+      width: 80%;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .tile-duo .tile-photo {
+      left: 0;
+      top: 0;
+      height: 75%;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      z-index: 1;
+      transition: transform .2s ease;
+    }
+
+    /* ---------- FIXED EQUAL HEIGHT PANELS ---------- */
+    .tile-duo .tile-panel {
+  left: 11%;
+  top: 50%;
+  width: 78%;
+  height: 82%;
+  background: #e5ebe2 !important;
+  border: 1px solid var(--ink);
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* <— FIX BUTTON ALIGNMENT */
+  align-items: center;
+
+  padding: 1.8rem 1.4rem;
+  border-radius: 16px;
+  z-index: 3;
+  overflow: hidden;
+}
+
+
+    .tile-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 1.45rem;
+      margin: 0;
+      color: var(--ink);
+      text-align: center;
+    }
+    .tile-text {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 0;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .tile-btn {
+      background: #4e4e35;
+      color: #fffff9;
+      border: 2px solid #4e4e35;
+      font-family: inherit;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      display: inline-block;
+      transition: box-shadow .25s ease, transform .12s ease, border-color .12s ease;
+      margin-top: auto;          /* pushes button to bottom of panel */
+    }
+    .tile-duo:hover .tile-btn {
+      border-color: transparent;
+      box-shadow: 0 0 0 3px var(--accent),
+                  0 0 14px 4px rgba(205,181,107,0.55);
+      transform: translateY(-1px);
+    }
+    .tile-duo:hover .tile-photo { transform: translateY(-2px); }
+
+    /* ---------- Tablet ---------- */
+    @media (max-width: 1024px) {
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ---------- Mobile ---------- */
+   @media (max-width: 640px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;                 /* space between cards */
+  }
+
+  /* Let each tile grow with its content */
+  .tile-duo {
+    aspect-ratio: auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: visible;
+  }
+
+  .tile-duo .tile-photo {
+    position: static;          /* no absolute on mobile */
+    width: 100%;
+    height: 220px;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+  }
+
+  .tile-duo .tile-panel {
+    position: static;          /* stacks under the image */
+    width: 100%;
+    height: auto;
+    border-radius: 0 0 16px 16px;
+    padding: 1.6rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .75rem;
+  }
+
+  .tile-btn {
+    margin-top: auto;          /* button hugs the bottom of the box */
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="main-header">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <label for="menu-toggle" class="hamburger-btn">
+      <span class="line line1"></span>
+      <span class="line line2"></span>
+      <span class="line line3"></span>
+    </label>
+
+    <div class="logo"><a href="index.html">Evatt</a></div>
+    <div class="spacer"></div>
+
+    <div class="search-container">
+      <input type="checkbox" id="search-toggle" class="search-toggle" />
+      <label for="search-toggle" class="search-label">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" stroke="#4e4e35" fill="none" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </label>
+      <input type="text" class="search-input" placeholder="Search..." />
+    </div>
+
+    <nav class="off-screen-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="planyourtravel.html">Plan Your Visit</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <img src="assets/img/evatt-hero.jpeg" alt="Evatt Park landscape" class="hero-img">
+    <div class="hero-content">
+      <h1>Explore Evatt Park</h1>
+      <p>Discover the serenity, flora, and wildlife of our local sanctuary.</p>
+      <a href="planyourtravel.html" class="cta-button">Get Directions</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about-section">
+    <h1>About Evatt Park</h1>
+  </section>
+
+  <!-- Feature Tiles -->
+  <main id="explore" class="home-sections">
+    <section class="feature-grid">
+
+      <!-- Park Features -->
+      <a class="tile-duo" href="features.html">
+        <span class="vh">Park Features</span>
+        <div class="tile-photo" style="background-image:url('assets/img/dirtylake.jpeg');"></div>
+        <div class="tile-panel">
+          <h2 class="tile-title">Park Features</h2>
+          <p class="tile-text">Learn about local flora, fauna.</p>
+          <span class="tile-btn">Explore</span>
+        </div>
+      </a>
+
+      <!-- Plan Your Visit -->
+      <a class="tile-duo" href="planyourtravel.html">
+        <span class="vh">Plan Your Visit</span>
+        <div class="tile-photo" style="background-image:url('assets/img/trail.jpg');"></div>
+        <div class="tile-panel">
+          <h2 class="tile-title">Plan Your Visit</h2>
+          <p class="tile-text">Find maps, facilities.</p>
+          <span class="tile-btn">Start Planning</span>
+        </div>
+      </a>
+
+      <!-- Gallery -->
+      <a class="tile-duo" href="gallery.html">
+        <span class="vh">Gallery</span>
+        <div class="tile-photo" style="background-image:url('assets/img/notmypretty.jpg');"></div>
+        <div class="tile-panel">
+          <h2 class="tile-title">Gallery</h2>
+          <p class="tile-text">See the park through the eyes of visitors.</p>
+          <span class="tile-btn">View Photos</span>
+        </div>
+      </a>
+
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rules & Safety | Evatt Park</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    :root {
+      --bg: #fffff9;
+      --ink: #4e4e35;
+      --body-font: "Helvetica Neue", Arial, system-ui, -apple-system, sans-serif;
+      --card-bg: #ffffff;
+      --shadow-lg: 0 12px 28px rgba(0,0,0,.10);
+      --shadow-md: 0 8px 20px rgba(0,0,0,.08);
+      --radius: 16px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body-font);
+      line-height: 1.65;
+      padding-top: 90px; /* space for sticky header, if used */
+    }
+
+    .page-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* Headings use the serif */
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", serif;
+      color: var(--ink);
+      margin: 0 0 .6rem;
+    }
+
+    h1 {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    p, ul, li { font-family: var(--body-font); }
+
+    /* Section (category) heading */
+    .rule-heading {
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin-top: 2.25rem;   /* space before each category */
+      margin-bottom: 0.9rem; /* space above the box */
+      position: relative;
+    }
+   
+
+    /* The big rectangle box under each category */
+    .rule-card {
+      background: #e5ebe2;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      /* nice roomy writing area; responsive with clamp */
+      padding: clamp(1rem, 2.4vw, 2rem) clamp(1rem, 2.8vw, 2.25rem);
+      margin-bottom: 2rem;
+      /* make the rectangle feel longer vertically */
+      min-height: clamp(280px, 30vh, 520px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center; /* centers text block vertically if short */
+    }
+
+    /* Lists inside the card: generous spacing */
+    .rule-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      list-style: disc;
+    }
+    .rule-list li {
+      margin-bottom: .75rem;
+    }
+    .rule-card p {
+      margin: 0 0 .9rem;
+    }
+
+    /* Extra spacing between categories (after the box) */
+    .rule-section {
+      margin-bottom: 1rem;
+    }
+
+    /* Tighter layout on small screens */
+    @media (max-width: 640px) {
+      .page-content { padding: 1.5rem .9rem 3.25rem; }
+      .rule-heading { font-size: 1.35rem; }
+      .rule-card { min-height: 260px; padding: 1rem 1rem; }
+      .rule-list { padding-left: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Header -->
+  <header class="main-header">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <label for="menu-toggle" class="hamburger-btn" aria-label="Open menu">
+      <span class="line line1"></span>
+      <span class="line line2"></span>
+      <span class="line line3"></span>
+    </label>
+
+    <div class="logo"><a href="index.html">Evatt</a></div>
+    <div class="spacer"></div>
+
+    <div class="search-container">
+      <input type="checkbox" id="search-toggle" class="search-toggle" />
+      <label for="search-toggle" class="search-label" aria-label="Open search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             width="24" height="24" fill="none" stroke="#4e4e35"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </label>
+      <input type="text" class="search-input" placeholder="Search..." />
+    </div>
+
+    <nav class="off-screen-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="planyourtravel.html">Plan Your Visit</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <h1>Park Rules &amp; Visitor Safety</h1>
+    <p>Help us preserve the natural beauty of Evatt Park and ensure a safe, enjoyable experience for all visitors.</p>
+
+    <!-- 1 -->
+    <section class="rule-section" aria-labelledby="rule-1">
+      <h2 id="rule-1" class="rule-heading">1. Wildlife Protection and Pet Rules ❗❗</h2>
+      <div class="rule-card">
+        <p>Evatt Park is designated as a <strong>Category 2 Wildlife Protection Area</strong>. This ensures native fauna are protected under strict guidelines for domestic pets:</p>
+        <ul class="rule-list">
+          <li><strong>Cats are Prohibited:</strong> Cats are not permitted in the park at any time.</li>
+          <li><strong>Dogs Must Be Leashed in Bushland Areas:</strong> Dogs must stay on formed tracks, pathways, or roads within bushland protection areas and remain on a leash at all times.</li>
+          <li><strong>Designated Off-Leash Area:</strong> The park includes a “Restricted” off-leash area where dogs may run free under effective control. Owners must supervise and clean up after their pets.</li>
+          <li><strong>General Dog Prohibitions:</strong> Dogs are not permitted within 10 metres of playgrounds or public play equipment.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="rule-section" aria-labelledby="rule-2">
+      <h2 id="rule-2" class="rule-heading">2. General Park Use &amp; Booking Rules 🚗</h2>
+      <div class="rule-card">
+        <ul class="rule-list">
+          <li><strong>Parties and Picnics:</strong> Shelters, BBQs, and picnic tables are first-come, first-served. Regular bookings for parties are not taken.</li>
+          <li><strong>Prohibited Items:</strong> Jumping castles are not permitted in the park.</li>
+          <li><strong>Weddings:</strong> Small ceremonies and photography are allowed with booking approval. Structures like arches, carpet aisles, flames, or fireworks are not permitted.</li>
+          <li><strong>Commercial Activity:</strong> Only approved fitness trainers and commercial sporting clinics with bookings may operate.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="rule-section" aria-labelledby="rule-3">
+      <h2 id="rule-3" class="rule-heading">3. Safety and Environmental Rules ⚠️</h2>
+      <div class="rule-card">
+        <ul class="rule-list">
+          <li><strong>Alcohol Prohibition:</strong> The park is alcohol-free between 8:00 PM and 8:00 AM. Possession or consumption during this period may lead to police confiscation.</li>
+          <li><strong>Cycling &amp; Bike Riding:</strong> Riders must stay on roads and fire trails only. Bikes are not allowed in bushland or on informal tracks.</li>
+          <li><strong>No New Tracks or Jumps:</strong> Creating new trails or jumps is environmentally damaging and strictly prohibited.</li>
+          <li><strong>Shared Paths:</strong> Cyclists must give way to pedestrians at all times.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="rule-section" aria-labelledby="rule-4">
+      <h2 id="rule-4" class="rule-heading">4. Sports Field Rules 🏀</h2>
+      <div class="rule-card">
+        <ul class="rule-list">
+          <li><strong>Organised Activities:</strong> All organised sports require prior Council booking.</li>
+          <li><strong>Priority of Use:</strong> Booking holders have priority and others must vacate if needed.</li>
+          <li><strong>Vehicle Access:</strong> Only Council-authorised vehicles may access the fields.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
